@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Calculateur</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{color-scheme:light;--bg:#F3F3F0;--surface:#FFFFFF;
+--alt:#E7E8E5;--text:#151A1E;--muted:#4B545B;
+--primary:#151A1E;--on-primary:#FFFFFF;--border:#747C81;
+--accent:#315D73;--focus:#0067C5}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter, Helvetica Neue, Arial, sans-serif}
+h1,h2,h3{font-family:Arial Narrow, Aptos Narrow, Helvetica Neue, Arial, sans-serif;line-height:1.15;margin:0 0 .85rem}
+p{margin:.5rem 0 1rem}
+header{border-bottom:1px solid var(--border);background:var(--surface)}
+.wrap{width:min(calc(100% - 2rem),1200px);margin-inline:auto}
+header .wrap{padding:.9rem 0;font-weight:700}
+.hero{padding:clamp(2rem,6vw,4.5rem) 0 2.5rem;text-align:left}
+h1{font-size:clamp(2rem,5vw,4rem);text-wrap:balance}
+.hero p{max-width:65ch;}
+.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:1.25rem;align-items:start}
+.grid>*{min-width:0}
+form,.result,details,.cta{border:1px solid var(--border);border-radius:6px;
+background:var(--surface);padding:clamp(1rem,3vw,2rem)}
+.field{display:grid;gap:.22rem;margin-bottom:1rem}
+label{font-weight:650}
+.unit,.result-description,footer{color:var(--muted)}
+input{min-width:0;width:100%;min-height:44px;font:inherit;color:var(--text);
+background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:.5rem .7rem}
+.actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.25rem}
+.button,button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+max-width:100%;padding:.55rem .95rem;border:1px solid var(--primary);border-radius:4px;
+background:var(--primary);color:var(--on-primary);font:inherit;font-weight:650;text-align:center;
+text-decoration:none;cursor:pointer}
+button.secondary{color:var(--text);background:var(--alt);border-color:var(--border)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+#results{display:grid;gap:.75rem}
+.result-value{font-size:clamp(1.7rem,4vw,2.7rem);font-weight:750;line-height:1.1;
+font-variant-numeric:tabular-nums;overflow-wrap:anywhere;margin:.55rem 0}
+.result.primary{color:var(--on-primary);background:var(--primary)}
+.result.primary .unit,.result.primary .result-description{color:inherit}
+#status{min-height:1.6em;margin:.4rem 0;color:var(--muted)}
+details,.cta{margin-top:1rem}
+summary{font-weight:650;cursor:pointer}
+footer{padding:2rem 0;font-size:.85em}
+@media(max-width:768px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap" id="brand"></div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1 id="headline"></h1>
+    <p id="intro"></p>
+    <a class="button" id="start" href="#calculator-form"></a>
+  </section>
+  <div class="grid">
+    <form id="calculator-form">
+      <h2>Vos hypothèses</h2>
+      <div id="fields"></div>
+      <div class="actions">
+        <button type="submit">Calculer</button>
+        <button id="example" class="secondary" type="button" hidden>Charger l’exemple</button>
+      </div>
+    </form>
+    <section aria-labelledby="results-title">
+      <h2 id="results-title">Résultats estimés</h2>
+      <p id="status" role="status"></p>
+      <div id="results"></div>
+    </section>
+  </div>
+  <details id="assumptions" hidden><summary>Hypothèses de calcul</summary><ul></ul></details>
+  <section id="cta" class="cta" hidden></section>
+  <footer>Prévisualisation interactive. Le calcul est effectué dans votre navigateur.</footer>
+</main>
+<script type="application/json" id="calculator-data">{"spec":{"schema_version":1,"title":"Calculateur de ROI d’un projet d’IA générative","description":"Estimez le retour sur investissement de votre projet sur ses 12 premiers mois d’exploitation en comparant la valeur du temps récupéré à l’investissement initial et aux coûts récurrents de la première année.","landing":{"headline":"La valeur du temps gagné couvre-t-elle les coûts de votre projet d’IA ?","subheadline":"Estimez les heures récupérées, leur valeur et le ROI sur les 12 premiers mois d’exploitation pour décider s’il est pertinent de lancer un cadrage.","start_label":"Estimer mon ROI"},"variables":[{"id":"annual_eligible_tasks","label":"Volume annuel de tâches éligibles","unit":"tâches/an","min":0,"max":1000000000,"default":null},{"id":"ai_task_share_percent","label":"Part des tâches éligibles traitées avec l’IA","unit":"% du volume annuel","min":0,"max":100,"default":null},{"id":"net_minutes_saved_per_task","label":"Temps net gagné par tâche traitée avec l’IA, après relecture et corrections","unit":"minutes/tâche","min":0,"max":100000,"default":null},{"id":"loaded_hourly_cost","label":"Coût horaire chargé des équipes concernées","unit":"€/heure","min":0,"max":10000,"default":null},{"id":"initial_investment","label":"Investissement initial de conception et de mise en production","unit":"€ HT, dépense ponctuelle","min":0,"max":1000000000,"default":null},{"id":"annual_recurring_cost","label":"Coût récurrent d’exploitation et de maintenance","unit":"€ HT/an","min":0,"max":1000000000,"default":null}],"formulas":[{"id":"ai_task_share","op":"divide","args":["ai_task_share_percent",100]},{"id":"first_year_ai_tasks","op":"multiply","args":["annual_eligible_tasks","ai_task_share"]},{"id":"first_year_minutes_saved","op":"multiply","args":["first_year_ai_tasks","net_minutes_saved_per_task"]},{"id":"first_year_hours_saved","op":"divide","args":["first_year_minutes_saved",60]},{"id":"first_year_time_value","op":"multiply","args":["first_year_hours_saved","loaded_hourly_cost"]},{"id":"first_year_total_cost","op":"add","args":["initial_investment","annual_recurring_cost"]},{"id":"first_year_net_value","op":"subtract","args":["first_year_time_value","first_year_total_cost"]},{"id":"first_year_roi_ratio","op":"divide","args":["first_year_net_value","first_year_total_cost"],"positive_denominator":true},{"id":"first_year_roi_percent","op":"multiply","args":["first_year_roi_ratio",100]}],"outputs":["first_year_roi_percent","first_year_hours_saved","first_year_time_value"],"results":[{"id":"first_year_roi_percent","label":"ROI estimé sur les 12 premiers mois","unit":"% sur les 12 premiers mois d’exploitation","decimals":1,"description":"Écart entre la valeur du temps récupéré et les coûts totaux, rapporté à ces coûts. Un ROI positif indique que la valeur estimée dépasse les coûts ; un ROI nul indique qu’elle les couvre exactement. Le ROI n’est pas calculable si le coût total est nul.","unavailable_label":"ROI non calculable"},{"id":"first_year_hours_saved","label":"Heures récupérées","unit":"heures sur 12 mois","decimals":1,"description":"Temps de travail libéré sur les 12 premiers mois, après relecture et corrections des résultats de l’IA.","unavailable_label":"Heures non calculables"},{"id":"first_year_time_value","label":"Valeur estimée du temps récupéré","unit":"€ sur 12 mois","decimals":2,"description":"Heures récupérées multipliées par le coût horaire chargé. Ce montant valorise la capacité de travail libérée et ne constitue pas nécessairement une économie de trésorerie.","unavailable_label":"Valeur non calculable"}],"assumptions":["La part des tâches traitées avec l’IA est une moyenne sur les 12 premiers mois d’exploitation. Elle tient compte de la montée en charge.","Le temps gagné par tâche est net du temps consacré à la relecture et aux corrections.","L’investissement initial est comptabilisé en totalité, avec une année de coûts récurrents d’exploitation et de maintenance.","Le temps récupéré est valorisé au coût horaire chargé. Il représente une capacité de travail libérée, pas nécessairement une économie de trésorerie.","Les autres bénéfices, comme une amélioration de la qualité ou une hausse du chiffre d’affaires, ne sont pas comptabilisés."],"cta":{"label":"Demander un cadrage avec Leviatan","description":"Si le ROI est positif, échangez avec Leviatan pour vérifier vos hypothèses d’usage et de temps gagné avant d’engager le projet. Si le ROI est nul ou négatif, testez d’abord un périmètre plus ciblé.","url":""},"example":{"label":"Exemple illustratif sur les 12 premiers mois d’exploitation","values":{"annual_eligible_tasks":12000,"ai_task_share_percent":50,"net_minutes_saved_per_task":8,"loaded_hourly_cost":45,"initial_investment":12000,"annual_recurring_cost":6000},"expected_outputs":{"first_year_roi_percent":100,"first_year_hours_saved":800,"first_year_time_value":36000}},"project_id":"leviatan_calculator_test_001","lead_magnet_id":"lmc_leviatan_calculator_test_001_mwz5a0my_oswjqqh9","idea_id":"idea_1","engine":"calculator","format":"calculator"},"brandName":"Leviatan"}</script>
+<script>(function calculatorApp(evaluate) {
+    const data = JSON.parse(document.getElementById("calculator-data").textContent);
+    const spec = data.spec;
+    const form = document.getElementById("calculator-form");
+    const fields = document.getElementById("fields");
+    const results = document.getElementById("results");
+    const status = document.getElementById("status");
+    const inputs = new Map();
+    const resultValues = new Map();
+    const formatters = new Map();
+    function append(parent, tag, content, className) {
+      const element = document.createElement(tag);
+      if (content != null) element.textContent = content;
+      if (className) element.className = className;
+      parent.append(element);
+      return element;
+    }
+    document.title = spec.title;
+    document.getElementById("brand").textContent = data.brandName;
+    document.getElementById("headline").textContent = spec.landing?.headline || spec.title;
+    document.getElementById("intro").textContent = spec.landing?.subheadline || spec.description || "";
+    document.getElementById("start").textContent = spec.landing?.start_label || "Accéder au calculateur";
+    for (const [index, variable] of spec.variables.entries()) {
+      const field = append(fields, "div", null, "field");
+      const id = `variable-${index}`;
+      const label = append(field, "label", variable.label);
+      label.htmlFor = id;
+      const hint = append(field, "span", variable.unit, "unit");
+      hint.id = `${id}-unit`;
+      const control = append(field, "input");
+      control.id = id;
+      control.type = "number";
+      control.step = "any";
+      control.min = variable.min;
+      control.max = variable.max;
+      control.required = true;
+      control.value = variable.default ?? "";
+      control.setAttribute("aria-describedby", hint.id);
+      inputs.set(variable.id, control);
+    }
+    for (const [index, id] of spec.outputs.entries()) {
+      const result = spec.results.find(item => item.id === id);
+      const card = append(results, "article", null, index === 0 ? "result primary" : "result");
+      append(card, "h3", result.label);
+      resultValues.set(id, append(card, "p", "—", "result-value"));
+      append(card, "p", result.unit, "unit");
+      if (result.description) append(card, "p", result.description, "result-description");
+      formatters.set(id, new Intl.NumberFormat("fr-FR", {
+        maximumFractionDigits: result.decimals
+      }));
+    }
+    function showResults() {
+      if (!form.reportValidity()) return;
+      const entered = Object.fromEntries(Array.from(inputs, ([id, control]) => [id, control.valueAsNumber]));
+      const values = evaluate(spec, entered);
+      for (const id of spec.outputs) {
+        const result = spec.results.find(item => item.id === id);
+        const value = values.get(id);
+        resultValues.get(id).textContent = Number.isFinite(value) ? formatters.get(id).format(value) : result.unavailable_label || "Non calculable";
+      }
+      status.textContent = "Résultats mis à jour.";
+    }
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      showResults();
+    });
+    form.addEventListener("input", () => {
+      for (const value of resultValues.values()) value.textContent = "—";
+      status.textContent = "";
+    });
+    const exampleButton = document.getElementById("example");
+    if (spec.example?.values) {
+      exampleButton.hidden = false;
+      exampleButton.addEventListener("click", () => {
+        for (const [id, control] of inputs) control.value = spec.example.values[id];
+        showResults();
+      });
+    }
+    if (spec.assumptions?.length) {
+      const section = document.getElementById("assumptions");
+      section.hidden = false;
+      const list = section.querySelector("ul");
+      for (const assumption of spec.assumptions) append(list, "li", assumption);
+    }
+    if (spec.cta?.label) {
+      const section = document.getElementById("cta");
+      section.hidden = false;
+      append(section, "h2", spec.cta.label);
+      if (spec.cta.description) append(section, "p", spec.cta.description);
+      try {
+        const url = new URL(spec.cta.url);
+        if (url.protocol === "https:") {
+          const link = append(section, "a", spec.cta.label, "button");
+          link.href = url.href;
+        }
+      } catch {
+        // The supplied Draft may have an empty CTA URL.
+      }
+    }
+  })(function evaluate(spec, inputs) {
+    const values = new Map(Object.entries(inputs));
+    for (const formula of spec.formulas) {
+      const [a, b] = formula.args.map(arg => typeof arg === "number" ? arg : values.get(arg));
+      let value = null;
+      if (Number.isFinite(a) && Number.isFinite(b)) {
+        switch (formula.op) {
+          case "add":
+            value = a + b;
+            break;
+          case "subtract":
+            value = a - b;
+            break;
+          case "multiply":
+            value = a * b;
+            break;
+          case "divide":
+            if (b !== 0 && (!formula.positive_denominator || b > 0)) value = a / b;
+            break;
+        }
+      }
+      values.set(formula.id, Number.isFinite(value) ? value : null);
+    }
+    return values;
+  });</script>
+</body>
+</html>
