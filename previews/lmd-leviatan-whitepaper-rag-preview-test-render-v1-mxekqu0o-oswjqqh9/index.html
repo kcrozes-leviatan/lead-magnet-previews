@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Pilote RAG : choisir le bon périmètre</title>
+  <style>
+    :root{color-scheme:light;--text:#18252b;--muted:#4b606a;--accent:#245769;--line:#d5e0e3;--soft:#f1f6f7}
+    *{box-sizing:border-box}
+    body{margin:0;background:#fff;color:var(--text);font:1rem/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+    main{max-width:60rem;margin:auto;padding:clamp(1rem,5vw,4rem) clamp(1rem,4vw,2.25rem)}
+    header{padding:clamp(1.25rem,5vw,3rem) 0;border-bottom:1px solid var(--line);margin-bottom:2rem}
+    h1,h2,h3{line-height:1.2;overflow-wrap:anywhere}
+    h1{font-size:clamp(2rem,5vw,3.8rem);letter-spacing:-.04em;margin:.4rem 0 1rem}
+    h2{font-size:clamp(1.35rem,3vw,2rem);margin:0 0 1rem}
+    h3{font-size:1.05rem;margin:0 0 .45rem}
+    p,li,th,td{overflow-wrap:anywhere}
+    p{margin:0 0 1rem}
+    nav,section{margin:0 0 clamp(2.5rem,5vw,4rem)}
+    nav{padding:1.25rem;background:var(--soft);border-radius:.5rem}
+    ol,ul{margin:0 0 1rem;padding-inline-start:1.35rem}
+    li+li{margin-top:.55rem}
+    a{color:var(--accent);text-underline-offset:.18em}
+    :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+    .format{margin:0;color:var(--accent);font-weight:700}
+    .subtitle{font-size:clamp(1rem,2.5vw,1.3rem);color:var(--muted);max-width:60ch;margin:0}
+    .callout{border-inline-start:4px solid var(--accent);background:var(--soft);padding:1rem 1.15rem;margin:1.1rem 0}
+    .callout p:last-child{margin-bottom:0}
+    .checklist{list-style-type:"□  "}
+    .table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:.3rem;margin-bottom:1rem}
+    table{width:100%;min-width:34rem;border-collapse:collapse;font-size:.925rem}
+    th,td{padding:.75rem;text-align:start;vertical-align:top;border-bottom:1px solid var(--line)}
+    th{background:var(--soft)}
+    tbody tr:last-child td{border-bottom:0}
+    .refs,.table-hint{font-size:.875rem;color:var(--muted)}
+    .table-hint{display:none;margin-bottom:.3rem}
+    .sources{border-top:1px solid var(--line);padding-top:1.25rem}
+    @media(max-width:40rem){.table-hint{display:block}}
+    @page{size:A4;margin:16mm}
+    @media print{
+      body{font-size:10.5pt}
+      main{max-width:none;padding:0}
+      header{padding:0 0 1rem;margin-bottom:1rem}
+      h1{font-size:25pt}
+      h2,h3{break-after:avoid}
+      p,li{orphans:3;widows:3}
+      nav{padding:.5rem 1rem}
+      nav,section{margin-bottom:1.4rem}
+      .table-hint{display:none}
+      .table-scroll{overflow:visible}
+      table{min-width:0;table-layout:fixed;font-size:9pt}
+      th,td{padding:.35rem}
+      thead{display:table-header-group}
+      tr{break-inside:avoid}
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="format">Livre blanc court</p>
+      <h1>Pilote RAG : choisir le bon périmètre</h1>
+      <p class="subtitle">Une grille de décision et une checklist de lancement.</p>
+    </header>
+    <nav aria-label="Sommaire"><h2>Sommaire</h2><ol><li><a href="#section-1">Cadrer le besoin</a></li><li><a href="#section-2">Comparer les usages</a></li><li><a href="#section-3">Préparer le lancement</a></li></ol></nav>
+    <section id="section-1"><h2>Cadrer le besoin</h2><p>Choisissez une tâche récurrente et identifiez les documents nécessaires pour la réaliser.</p>
+<aside class="callout"><h3>Critère de lancement</h3><p>Le corpus et les utilisateurs pilotes doivent être identifiés.</p></aside></section>
+<section id="section-2"><h2>Comparer les usages</h2><p class="table-hint">Faire défiler le tableau horizontalement</p><div class="table-scroll" tabindex="0" role="region" aria-label="Tableau comparatif"><table><thead><tr><th scope="col">Usage</th><th scope="col">Valeur</th><th scope="col">Corpus</th><th scope="col">Mesure</th></tr></thead><tbody><tr><td>Support</td><td>Réduire le temps de recherche</td><td>Procédures validées</td><td>Temps par ticket</td></tr><tr><td>RH</td><td>Répondre aux questions récurrentes</td><td>Documentation interne</td><td>Réponses validées par les RH</td></tr></tbody></table></div></section>
+<section id="section-3"><h2>Préparer le lancement</h2><ul class="list"><li>Usage retenu : ___</li><li>Corpus : ___</li><li>Critère de réussite : ___</li></ul>
+<ul class="checklist"><li>Vérifier les droits par profil.</li><li>Choisir les cas de test.</li></ul></section>
+    
+  </main>
+</body>
+</html>
